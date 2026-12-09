@@ -35,7 +35,7 @@ The current public [v1.1.0 release](https://github.com/imCinq/water-optimisation
 
 | Target | Loader | Java | Status |
 | --- | --- | --- | --- |
-| 26.4 | Fabric | 25+ | Added in v1.1.2. |
+| 26.4 | Fabric | 25+ | Added in v1.1.3. |
 | 26.3 | Fabric | 25+ | Included in v1.1.0. |
 | 26.1.2 | Fabric | 25+ | Build target added after v1.1.0; not yet released. |
 | 1.21.11 | Fabric | 21+ | Included in v1.1.0. |
