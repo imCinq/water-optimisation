@@ -6,6 +6,7 @@ The v1.1.0 line has isolated target profiles so incompatible client APIs cannot 
 
 | Target | Java | Fabric Loader | Fabric API | Mod Menu | Runtime geometry scope |
 | --- | --- | --- | --- | --- | --- |
+| Minecraft 26.4 | 25+ | 0.20.1+ | 0.169.3+26.4 | Optional 22.0.0-rc.1 | Same hooks as 26.3 (all mixin targets verified at startup); settings screen and HUD use the 26.4 GUI API. |
 | Minecraft 26.3 | 25+ | 0.19.5+ | 0.160.6+26.3 | Optional 21.0.0-beta.1 | Vanilla conservative/reduced-face hooks; Sodium-owned geometry when present. |
 | Minecraft 1.21.11 | 21+ | 0.18.5+ | 0.141.4+1.21.11 | Optional 17.0.1-beta.1 | Conservative source-water fast path and particles; Sodium-owned geometry when present. |
 | Minecraft 1.21.11 | NeoForge 21.11.45+ | 21+ | — | Native Mods screen | Same scope as Fabric 1.21.11; shares its renderer code. |

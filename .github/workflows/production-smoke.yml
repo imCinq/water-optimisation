@@ -18,6 +18,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - target: 26.4
+            java: '25'
           - target: 26.3
             java: '25'
           - target: 26.1.2

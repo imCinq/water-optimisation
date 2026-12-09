@@ -1,4 +1,14 @@
 pluginManagement {
+	// Loom 1.19+ requires a Java 25 Gradle runtime, so only 26.4 uses it.
+	def requestedTarget = gradle.startParameter.projectProperties.get("target_minecraft")
+	def loom264 = "1.19.7"
+	resolutionStrategy {
+		eachPlugin {
+			if (requestedTarget == "26.4" && requested.id.id.startsWith("net.fabricmc.fabric-loom")) {
+				useVersion(loom264)
+			}
+		}
+	}
 	repositories {
 		maven {
 			name = 'Fabric'

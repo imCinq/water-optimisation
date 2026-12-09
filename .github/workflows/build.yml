@@ -14,6 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - target: 26.4
+            java: '25'
           - target: 26.3
             java: '25'
           - target: 26.1.2
@@ -45,6 +47,7 @@ jobs:
           name: water-optimisation-${{ matrix.target }}-artifacts
           path: |
             build/libs/
+            build/26.4/libs/
             build/26.3/libs/
             build/26.1.2/libs/
           if-no-files-found: error

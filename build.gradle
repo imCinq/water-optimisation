@@ -5,14 +5,15 @@ plugins {
 }
 
 def targetMinecraft = providers.gradleProperty("target_minecraft").orElse("26.3").get()
-def targetProfiles = ["26.2": "", "1.21.1": "_1211", "1.21.11": "_12111", "26.3": "_263", "26.1.2": "_2612"]
+def targetProfiles = ["26.2": "", "1.21.1": "_1211", "1.21.11": "_12111", "26.3": "_263", "26.1.2": "_2612", "26.4": "_264"]
 if (!targetProfiles.containsKey(targetMinecraft)) {
-	throw new GradleException("Unsupported target_minecraft '${targetMinecraft}'. Use 26.2, 1.21.1, 1.21.11, 26.1.2 or 26.3.")
+	throw new GradleException("Unsupported target_minecraft '${targetMinecraft}'. Use 26.2, 1.21.1, 1.21.11, 26.1.2, 26.3 or 26.4.")
 }
 def legacyTarget = targetMinecraft in ["1.21.1", "1.21.11"]
 def target12111 = targetMinecraft == "1.21.11"
 def target263 = targetMinecraft == "26.3"
 def target2612 = targetMinecraft == "26.1.2"
+def target264 = targetMinecraft == "26.4"
 def propertySuffix = targetProfiles[targetMinecraft]
 apply plugin: legacyTarget ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 
@@ -20,6 +21,11 @@ apply plugin: legacyTarget ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fa
 if (target263) {
 	layout.buildDirectory = layout.projectDirectory.dir("build/26.3")
 	version = project.version_263
+	base.archivesName = "water-optimisation"
+}
+if (target264) {
+	layout.buildDirectory = layout.projectDirectory.dir("build/26.4")
+	version = project.version_264
 	base.archivesName = "water-optimisation"
 }
 if (target2612) {
@@ -41,8 +47,8 @@ def resourceExpansion = [
 	version: project.version,
 	target_description: targetDescription,
 	loader_dependency: ">=${targetLoaderVersion}",
-	fabric_api_dependency: (target263 || target2612 || target12111) ? ">=${targetFabricApiVersion}" : "*",
-	minecraft_dependency: (target263 || target2612) ? "${targetMinecraftVersion}" : "~${targetMinecraftVersion}",
+	fabric_api_dependency: (target263 || target264 || target2612 || target12111) ? ">=${targetFabricApiVersion}" : "*",
+	minecraft_dependency: (target263 || target264 || target2612) ? "${targetMinecraftVersion}" : "~${targetMinecraftVersion}",
 	java_dependency: ">=${targetJavaVersion}",
 	modmenu_dependency: ">=${targetModMenuVersion}",
 	client_mixin_config: clientMixinConfig,
@@ -75,9 +81,28 @@ sourceSets.client.java.setSrcDirs(legacyTarget
 		? ["src/${targetMinecraft}/client/java"]
 		: ["src/client/java", "src/${targetMinecraft}/client/java"])
 
+// Minecraft 26.4 changed the GUI render API (no-arg extractRenderState,
+// GuiPipeline, setVisible), so it carries its own copies of these two classes.
+if (targetMinecraft == "26.4") {
+	def sharedClient = tasks.register("prepareSharedClient26_4", Sync) {
+		from("src/client/java") {
+			exclude "**/WaterOptimisationScreen.java", "**/WaterOptimisationClient.java"
+		}
+		into layout.buildDirectory.dir("shared-client/java")
+	}
+	sourceSets.client.java.setSrcDirs(["src/26.4/client/java"])
+	sourceSets.client.java.srcDir(sharedClient.map { it.destinationDir })
+}
+
 if (target263) {
 	tasks.withType(Jar).configureEach {
 		archiveVersion = "${project.version}-mc26.3-fabric"
+	}
+}
+
+if (target264) {
+	tasks.withType(Jar).configureEach {
+		archiveVersion = "${project.version}-mc26.4-fabric"
 	}
 }
 
