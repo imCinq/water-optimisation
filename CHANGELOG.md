@@ -2,7 +2,11 @@
 
 All notable changes to Water Optimisation are documented here.
 
-## 1.1.3 — Unreleased
+## 1.1.4 — Unreleased
+
+- Add Fabric 26.4.1 build target (`-Ptarget_minecraft=26.4.1`, Java 25, Fabric Loader 0.20.1+, Fabric API 0.170.0+26.4.1, optional Mod Menu 22.0.0-rc.2+). It reuses the `src/26.4` sources; all four mixin target classes are byte-identical between 26.4 and 26.4.1. The 26.4 jar only accepts Minecraft 26.4 exactly, so 26.4.1 needs its own jar.
+
+## 1.1.3
 
 - Add Fabric 26.4 build target (`-Ptarget_minecraft=26.4`, Java 25, Fabric Loader 0.20.1+, Fabric API 0.169.3+26.4, optional Mod Menu 22.0.0-rc.1+). Minecraft 26.4 changed the GUI render API, so the settings screen and HUD registration have 26.4-specific copies under `src/26.4`; the 26.4 build uses Loom 1.19.7 (set in `settings.gradle`).
 

@@ -4,7 +4,7 @@ pluginManagement {
 	def loom264 = "1.19.7"
 	resolutionStrategy {
 		eachPlugin {
-			if (requestedTarget == "26.4" && requested.id.id.startsWith("net.fabricmc.fabric-loom")) {
+			if ((requestedTarget == "26.4" || requestedTarget == "26.4.1") && requested.id.id.startsWith("net.fabricmc.fabric-loom")) {
 				useVersion(loom264)
 			}
 		}
